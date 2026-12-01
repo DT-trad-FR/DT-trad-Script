@@ -1,13 +1,20 @@
 #!/bin/bash
 # Script Name: DT-Trad.sh
 # Description: Opérations GIT pour une traduction locale
-# Version: 3.0
+# Version: 4.0
 # Author: Manuel PINTOR / Jean-Pierre Verrue
-# Date: 2026-11-07
+# Date: 2026-12-01
 # Licence: GNU GPL v3.0
 # Environment: Bash 5.2+
 
 set -e
+
+bold=$(tput bold)
+normal=$(tput sgr0)
+red="\e[31m"
+green="\e[32m"
+blink="\e[5m"
+incolor="\e[0m"
 
 # scriptDir	  : dossier dans lequel est ce script (et DT-posTrad.sh)
 # originRepo   	  : dépôt darktable.org sur github (source)
@@ -29,7 +36,7 @@ source $scriptDir/DT-preTrad.sh
 gitBranchPrefix="${gitBranch}"
 
 # test si la commande git existe sur le système
-[ ! -x "$(command -v git)" ] && echo "git doit être installé sur cette machine !" && exit 1
+[ ! -x "$(command -v git)" ] && echo -e "${bold}${rouge}git doit être installé sur cette machine !${normal}${incolor}" && exit 1
 
 # Check si le dossier darktable existe déjà dans le dossier de base
 # et le renomme si c'est c'est déjà un clone local de darktable.org
@@ -37,7 +44,7 @@ if [ -e "$localBaseFolder/$darktable" ];
 then
     echo "Un dossier $darktable existe déjà dans $localBaseFolder."
     echo "Si ce dossier est un clone local de darktable.org, il sera utilisé et renommé."
-    read -p "Est-ce un clone local de darktable.org ? [o/N] " -n 1 -r repoExisting ; echo
+    read -p "Est-ce un clone local de darktable.org ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r repoExisting ; echo
     if [[ $repoExisting =~ ^[YyOo]$ ]]
     then
         echo "Ce dépôt est renommé $dtTradFolder..."
@@ -56,7 +63,7 @@ then
     git config user.name $gitUser
     git config user.email $gitEmail
     git remote add upstream "$upstreamRepo"
-    echo "Création de la branche locale du moment..."
+    echo "Création de la branche local du moment..."
     gitBranch="${gitBranchPrefix}_$currDate"
     git branch "$gitBranch"
 else
@@ -69,24 +76,24 @@ else
     # S'il ne faut pas l'utiliser, demande s'il faut la supprimer ou non
     # Sinon détermine le nom de la nouvelle branche
 
-    currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"*" '{ print $2 }' | xargs`"
+    currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"* " '{ print $2 }' | xargs`"
     if [ ! -z $currBranch ]; 
     then
 	echo "Une branche nommé $currBranch existe."
-        read -p "Doit-elle être utilisée ? [o/N] " -n 1 -r useExistingBranch ; echo
+        read -p "Doit-elle être utilisée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r useExistingBranch ; echo
     	if [[ $useExistingBranch =~ ^[YyOo]$ ]]
     	then
             gitBranch="$currBranch" 
 	else
             gitBranch="${gitBranchPrefix}_$currDate"
 
-            read -p "Doit-elle être supprimée ? [o/N] " -n 1 -r delExistingBranch ; echo
+            read -p "Doit-elle être supprimée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delExistingBranch ; echo
     	    if [[ $delExistingBranch =~ ^[YyOo]$ ]]
             then
 		git switch master
                 git branch -D "$currBranch"
 	    else
-	    	echo "OK, il faudra penser à la gérer ultérieurement..."
+	    	echo -e "OK, il faudra penser à la gérer ${bold}ultérieurement${normal}..."
     	    fi
     	fi
     else
@@ -108,7 +115,7 @@ git switch "$gitBranch"
 # * et propose de pusher la banche en quittant poedit
 if [ ! -x "$(command -v poedit)" ];
 then
-    echo "poedit n'est pas installé sur cette machine !"
+    echo -e "${bold}${rouge}poedit n'est pas installé sur cette machine !${normal}${incolor}"
     echo
     echo "Ne pas oublier de passer la commande suivante pour envoyer sur le dépôt $dtTradFolder :" 
     echo "./DT-PosTrad.sh"

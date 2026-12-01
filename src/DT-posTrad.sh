@@ -1,16 +1,23 @@
 #!/bin/bash
 # Script Name: DT-posTrad.sh
 # Description: Opérations GIT suivant une traduction locale
-# Version: 2.0
+# Version: 3.0
 # Author: Manuel PINTOR
-# Date: 2026-11-07
+# Date: 2026-12-01
 # Licence: GNU GPL v3.0
 # Environment: Bash 5.2+
 
 set -e
 
+bold=$(tput bold)
+normal=$(tput sgr0)
+red="\e[31m"
+green="\e[32m"
+blink="\e[5m"
+incolor="\e[0m"
+
 # test git command exists on system
-[ ! -x "$(command -v git)" ] && echo "git doit être installé sur cette machine !" && exit 1
+[ ! -x "$(command -v git)" ] && echo -e "${bold}${rouge}git doit être installé sur cette machine !${normal}${incolor}" && exit 1
 
 # scriptDir       : dossier dans lequel est ce script (et DT-posTrad.sh)
 # dtTradFolder	  : nom du dossier local de traduction de darktable
@@ -27,17 +34,17 @@ gitBranchPrefix="${gitBranch}"
 cd "$localBaseFolder/$dtTradFolder"
 
 # Récupération de la banche git actuelle
-currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"*" '{ print $2 }' | xargs`"
+currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"* " '{ print $2 }' | xargs`"
 
 # Si elle n'existe pas, il n'y a rien à pusher
 # Sinon, on demande s'il faut l'envoyer
 if [ -z $currBranch ];
 then
-    echo "Aucune branche locale n'est identifiée !"
+    echo -e "${bold}${rouge}Aucune branche locale n'est identifiée !${normal}${incolor}"
     echo "Il n'y a rien à envoyer sur $dtTradFolder."
 else
     echo
-    read -p "OK pour envoyer la branche $currBranch sur github $dtTradFolder ? [o/N] " -n 1 -r sendBranch ; echo    
+    read -e -p "OK pour envoyer la branche $currBranch sur github $dtTradFolder ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r sendBranch ; echo    
     if [[ $sendBranch =~ ^[YyOo]$ ]]
     then
         git add .
@@ -49,7 +56,7 @@ else
         git push upstream "$currBranch"
 
 	echo
-        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/N] " -n 1 -r delCurrBranch ; echo    
+        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/[o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delCurrBranch ; echo    
         if [[ $delCurrBranch =~ ^[YyOo]$ ]]
 	then
 		git switch master
@@ -59,13 +66,21 @@ else
         echo
         echo "! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! !"
 	echo 
-        echo "À présent, merci de prévenir de ce push les autres traducteurs sur le groupe Signal !"
+        echo -e "${bold}${green}${blink}À PRÉSENT, MERCI DE PRÉVENIR DE CE PUSH LES AUTRES TRADUCTEURS SUR LE GROUPE Signal !${incolor}${normal}"
 	echo 
         echo "Cela leur permettra de ne pas perdre leurs éventuelles traductions des mêmes parties..."
         echo "par une PR un peu trop précoce."
     else
+
+#	Demande s'il faut conserver la branche et si non la supprime
+	echo -e "Si cette branche n'a pas d'utilité future, elle peut être supprimée, autrement il faut ${bold}répondre o à la question suivante${normal}."
 	echo 
-        echo "La branche peut être pushée à tout moment en éxécutant le script $scriptDir/DT-posTrad.sh"
+    	read -p "Cette branche locale $currBranch doit-elle être conservée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r keepBranch ; echo    
+    	if [[ $keepBranch =~ ^[nN]$ ]]
+	then
+	    git switch master
+	    git branch -D "$currBranch"
+	fi
     fi
 fi    
 
