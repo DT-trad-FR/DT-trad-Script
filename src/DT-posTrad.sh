@@ -56,7 +56,7 @@ else
         git push upstream "$currBranch"
 
 	echo
-        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/[o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delCurrBranch ; echo    
+        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delCurrBranch ; echo    
         if [[ $delCurrBranch =~ ^[YyOo]$ ]]
 	then
 		git switch master
