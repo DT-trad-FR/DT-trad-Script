@@ -1,7 +1,7 @@
 #!/bin/bash
 # Script Name: DT-posTrad.sh
 # Description: Opérations GIT suivant une traduction locale
-# Version: 3.0
+# Version: 3.1
 # Author: Manuel PINTOR
 # Date: 2026-12-01
 # Licence: GNU GPL v3.0
@@ -76,7 +76,7 @@ else
 	echo -e "Si cette branche n'a pas d'utilité future, elle peut être supprimée, autrement il faut ${bold}répondre o à la question suivante${normal}."
 	echo 
     	read -p "Cette branche locale $currBranch doit-elle être conservée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r keepBranch ; echo    
-    	if [[ $keepBranch =~ ^[nN]$ ]]
+    	if [[ $keepBranch != ^[YyOo]$ ]]
 	then
 	    git switch master
 	    git branch -D "$currBranch"
