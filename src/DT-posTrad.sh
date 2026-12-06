@@ -1,9 +1,9 @@
 #!/bin/bash
 # Script Name: DT-posTrad.sh
 # Description: Opérations GIT suivant une traduction locale
-# Version: 3.1
+# Version: 3.2
 # Author: Manuel PINTOR
-# Date: 2026-12-01
+# Date: 2026-12-06
 # Licence: GNU GPL v3.0
 # Environment: Bash 5.2+
 
@@ -56,7 +56,7 @@ else
         git push upstream "$currBranch"
 
 	echo
-        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delCurrBranch ; echo    
+        read -p "La branche locale $currBranch doit-elle à présent être supprimée ? [o/[o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r delCurrBranch ; echo    
         if [[ $delCurrBranch =~ ^[YyOo]$ ]]
 	then
 		git switch master
@@ -64,7 +64,7 @@ else
 	fi
 
         echo
-        echo "! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! !"
+        echo -e "${blink}! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! ! !${normal}"
 	echo 
         echo -e "${bold}${green}${blink}À PRÉSENT, MERCI DE PRÉVENIR DE CE PUSH LES AUTRES TRADUCTEURS SUR LE GROUPE Signal !${incolor}${normal}"
 	echo 
@@ -76,7 +76,7 @@ else
 	echo -e "Si cette branche n'a pas d'utilité future, elle peut être supprimée, autrement il faut ${bold}répondre o à la question suivante${normal}."
 	echo 
     	read -p "Cette branche locale $currBranch doit-elle être conservée ? [o/$(echo -e $bold$red"N"$incolor$normal)] " -n 1 -r keepBranch ; echo    
-    	if [[ $keepBranch != ^[YyOo]$ ]]
+    	if [[ -z $keepBranch || $keepBranch =~ ^[Nn]$ ]]
 	then
 	    git switch master
 	    git branch -D "$currBranch"
