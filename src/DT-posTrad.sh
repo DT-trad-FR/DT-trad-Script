@@ -1,7 +1,7 @@
 #!/bin/bash
 # Script Name: DT-posTrad.sh
 # Description: Opérations GIT suivant une traduction locale
-# Version: 3.2
+# Version: 3.3
 # Author: Manuel PINTOR
 # Date: 2026-12-06
 # Licence: GNU GPL v3.0
@@ -34,7 +34,7 @@ gitBranchPrefix="${gitBranch}"
 cd "$localBaseFolder/$dtTradFolder"
 
 # Récupération de la banche git actuelle
-currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"* " '{ print $2 }' | xargs`"
+currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"*" '{ print $2 }' | xargs`"
 
 # Si elle n'existe pas, il n'y a rien à pusher
 # Sinon, on demande s'il faut l'envoyer

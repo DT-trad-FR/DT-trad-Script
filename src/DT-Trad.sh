@@ -1,9 +1,9 @@
 #!/bin/bash
 # Script Name: DT-Trad.sh
 # Description: Opérations GIT pour une traduction locale
-# Version: 4.0
+# Version: 4.1
 # Author: Manuel PINTOR / Jean-Pierre Verrue
-# Date: 2026-12-01
+# Date: 2026-12-06
 # Licence: GNU GPL v3.0
 # Environment: Bash 5.2+
 
@@ -76,7 +76,7 @@ else
     # S'il ne faut pas l'utiliser, demande s'il faut la supprimer ou non
     # Sinon détermine le nom de la nouvelle branche
 
-    currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"* " '{ print $2 }' | xargs`"
+    currBranch="`git branch --merged | grep "* $gitBranchPrefix" | awk -F"*" '{ print $2 }' | xargs`"
     if [ ! -z $currBranch ]; 
     then
 	echo "Une branche nommé $currBranch existe."
