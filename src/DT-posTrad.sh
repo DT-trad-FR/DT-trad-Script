@@ -1,7 +1,7 @@
 #!/bin/bash
 # Script Name: DT-posTrad.sh
 # Description: Opérations GIT suivant une traduction locale
-# Version: 3.3
+# Version: 3.4
 # Author: Manuel PINTOR
 # Date: 2026-12-06
 # Licence: GNU GPL v3.0
